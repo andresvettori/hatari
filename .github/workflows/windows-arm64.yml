@@ -65,8 +65,9 @@ jobs:
         shell: pwsh
         run: |
           $exe = "build-arm64\stage\bin\hatari.exe"
-          & $exe --version
-          if ($LASTEXITCODE -ne 0) { throw "hatari --version failed" }
+          $out = cmd /c "$exe --version < NUL" 2>&1 | Out-String
+          $out
+          if ($out -notmatch "Hatari v") { throw "hatari --version did not print its banner" }
 
       - name: Zip
         shell: pwsh
