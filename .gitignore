@@ -44,3 +44,7 @@ Debug/*
 .cproject
 .project
 .settings/
+
+# Windows ARM64 build
+build-arm64/
+dist/
